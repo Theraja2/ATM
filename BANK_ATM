@@ -1,0 +1,84 @@
+#BANK ATM PROGRAM
+#SBTS ASSESSMENT 1
+
+#Create Constants
+PIN = 8435
+MAX_ATTEMPTS = 3
+STARTING_BALANCE = 50000
+
+#Create variables
+balance = STARTING_BALANCE 
+attempts = 0
+transactions = 0
+logged_in = False
+
+#Login Loop
+while attempts < MAX_ATTEMPTS:
+    pin = int(input("Enter your PIN:"))
+    if pin == PIN:
+        logged_in = True
+        print("Login Successful")
+        break
+    else:
+        attempts += 1
+        remaining = MAX_ATTEMPTS - attempts
+
+        if remaining  > 0:
+            print(f"Incorrect PIN. {remaining} attempt(s) remaining.")
+
+#Check if login succeeded
+if not logged_in:
+    print("Card locked. Too many incorrect attempts.") 
+
+#ATM Menu
+while logged_in:
+    print("1. Check Balance") 
+    print("2. Deposit")
+    print("3. Withdraw")
+    print("4. Quit")
+
+    choice = input("Please choose an option:")
+
+    #User option 1
+    if choice == "1": 
+        print(f"Current balance: NGN{balance}") 
+
+    #User option 2
+    elif choice == "2":
+        amount = float(input("Enter deposit amount:"))
+
+        if amount > 0:
+            balance += amount
+            transactions += 1
+            print(f"Deposit Successful.")
+            print(f"Current balance: NGN{balance}") 
+        else:
+            print("Amount must be greater than zero.")
+
+    #User option 3
+    elif choice == "3":
+        amount = float(input("Enter Withdrawal amount:")) 
+
+        if amount > 0 and amount <= balance:
+            balance -= amount
+            transactions += 1
+            print("Withdrawal Successful.") 
+            print(f"Current balance: NGN{balance}")
+
+        elif amount <= 0:
+            print("Amount must be greater than zero.")
+
+        else:
+            print("Insufficient funds.")
+
+    #User option 4
+    elif choice == "4":
+        print(f"Total transactions: {transactions}")
+        print("Thank you for using our ATM.") 
+        break
+
+    #Invalid option
+    else:
+        print("Invalid option chosen. Please choose 1, 2, 3, or 4.")
+
+     
