@@ -1,0 +1,13 @@
+#this is my first dictionary
+
+person = {"first_name": "Ade", "last_name": "Sowore", "age": "35", "country": "Nigeria"}
+
+x = person["first_name"]
+y = person["last_name"]
+z = person["age"]
+w = person["country"]
+
+print("First Name:", x)
+print("Last Name:", y)
+print("age:", z)
+print(f"{x} is from {w}")
